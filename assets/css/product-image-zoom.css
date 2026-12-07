@@ -1,0 +1,42 @@
+/**
+ * Codersly Shop Theme: clearer single-product main images + mouse hover zoom.
+ * No thumbnail layouts live in the theme; those belong to the add-on.
+ */
+body.single-product.woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a,
+body.single-product .woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+body.single-product.woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a > img,
+body.single-product .woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 680px;
+  margin: 0 auto;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none;
+  transform-origin: var(--codersly-image-zoom-x, 50%) var(--codersly-image-zoom-y, 50%);
+  transition: transform 180ms ease-out;
+  backface-visibility: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.single-product.woocommerce .woocommerce-product-gallery.codersly-theme-product-zoom .woocommerce-product-gallery__image > a:hover > img,
+  body.single-product .woocommerce .woocommerce-product-gallery.codersly-theme-product-zoom .woocommerce-product-gallery__image > a:hover > img {
+    transform: scale(1.7);
+    cursor: zoom-in;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.single-product.woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a > img,
+  body.single-product .woocommerce .woocommerce-product-gallery .woocommerce-product-gallery__image > a > img {
+    transition: none;
+  }
+}

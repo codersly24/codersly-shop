@@ -1,0 +1,1054 @@
+/**
+ * Codersly Shop — Header CSS (CLEAN FINAL)
+ * Text Domain: codersly-shop
+ * ----------------------------------
+ * - Desktop: horizontal layout, dropdowns (multi-level)
+ * - Mobile : compact header + search below
+ * - Drawer : smooth scrolling + accordion (no auto-close)
+ * - A11y   : focus-visible, large targets
+ */
+
+/* -------------------- Variables -------------------- */
+:root {
+  --bt-head-h: 40px;
+  --bt-r: 10px;
+  --bt-b: #e5e7eb;
+
+  /* Header background stays white, not tied to body color */
+  --bt-bg: #ffffff;
+
+  /* Header text can still follow global text color */
+  --bt-fg: var(--bt-color-text, #0f172a);
+
+  --bt-soft: #f3f4f6;
+  --bt-accent: var(--bt-color-primary, #2563eb);
+  --bt-accent-d: #1d4ed8;
+
+  /* drawer offset (JS auto-updates) */
+  --drawer-offset: 64px;
+}
+
+/* -------------------- Header Base -------------------- */
+.bt-header {
+  background: var(--bt-bg);
+  border-bottom: 1px solid var(--bt-b);
+  overflow: visible;
+}
+.bt-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--bt-bg);
+  border-bottom: 1px solid var(--bt-b);
+  box-shadow: 0 2px 4px rgba(0,0,0,.05);
+  transition: box-shadow .2s ease;
+}
+.bt-header-scrolled { box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+
+.bt-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: .75rem 0;
+  overflow: visible;
+}
+
+/* Desktop layout */
+@media (min-width: 769px) {
+  .bt-header-inner { flex-wrap: nowrap; }
+  .bt-header-left { flex: 0 0 auto; }
+  .bt-primary-menu { display: block; flex: 1 1 auto; }
+  .bt-header-right { flex: 0 0 auto; }
+}
+
+/* Left / Right blocks */
+.bt-header-left,
+.bt-header-right {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: nowrap;
+}
+
+/* One uploaded site logo is used at all viewport widths. */
+/* Set a desktop cap on both header variants, overriding style.css's 40px. */
+.bt-header .bt-logo__img, .bt-header .site-logo, .bt-header .custom-logo-link img { max-height: var(--bt-logo-h, 40px); width: auto; }
+
+/* -------------------- Primary Menu -------------------- */
+.bt-primary-menu {
+  position: relative;
+  overflow: visible;
+}
+.bt-primary-menu .bt-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.bt-primary-menu .bt-menu-list > li {
+  position: relative;
+}
+.bt-primary-menu a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--bt-fg);
+  text-decoration: none;
+  transition: color .15s, background .15s;
+}
+.bt-primary-menu a:hover {
+  color: var(--bt-accent);
+  outline: 0;
+  box-shadow: none;
+}
+.bt-primary-menu a:focus-visible {
+  color: var(--bt-accent);
+  outline: 2px solid var(--bt-color-primary, #2563eb);
+  outline-offset: 3px;
+}
+
+/* Caret for parent items (desktop) */
+.bt-primary-menu .menu-item-has-children > a {
+  position: relative;
+  padding-right: 22px;
+}
+.bt-primary-menu .menu-item-has-children > a::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-35%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  opacity: .75;
+  pointer-events: none;
+}
+
+/* Dropdown (desktop) */
+.bt-primary-menu .sub-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 180px;
+  background: var(--bt-bg);
+  border: 1px solid var(--bt-b);
+  border-radius: 7px;
+  padding: 4px;
+  list-style: none;
+  display: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  z-index: 1200;
+}
+.bt-primary-menu .sub-menu .menu-item { position: relative; }
+
+/* 2nd-level right offset */
+.bt-primary-menu .sub-menu .sub-menu{
+  top: -4px;
+  left: calc(100% - 4px);
+}
+.bt-primary-menu .sub-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--bt-fg);
+}
+.bt-primary-menu .sub-menu a:hover {
+  background: var(--bt-soft);
+  color: var(--bt-fg);
+  outline: 0;
+  box-shadow: none;
+}
+.bt-primary-menu .sub-menu a:focus-visible {
+  background: var(--bt-soft);
+  color: var(--bt-fg);
+  outline: 2px solid var(--bt-color-primary, #2563eb);
+  outline-offset: 3px;
+}
+.bt-primary-menu li:hover > .sub-menu,
+.bt-primary-menu li:focus-within > .sub-menu {
+  display: block;
+}
+
+/* Header menu hover should not show a border/outline; keyboard focus keeps the accessible outline. */
+.bt-primary-menu a:hover {
+  border-color: transparent;
+  outline: 0;
+  box-shadow: none;
+}
+
+
+/* -------------------- Buttons & CTA -------------------- */
+.bt-icon-btn {
+  width: var(--bt-head-h);
+  height: var(--bt-head-h);
+  border-radius: var(--bt-r);
+  background: var(--bt-soft);
+  display: inline-grid;
+  place-items: center;
+  color: var(--bt-fg);
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.bt-icon-btn:hover { background: #e5e7eb; }
+
+/* CTA (Upload / Start Selling) */
+.bt-cta-btn,
+.start-selling-btn,
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bt-accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all .2s ease;
+  line-height: 1.3;
+}
+.bt-cta-btn:hover,
+.start-selling-btn:hover,
+.upload-btn:hover {
+  background: var(--bt-accent-d);
+  transform: translateY(-1px);
+}
+.bt-cta-btn:active,
+.start-selling-btn:active,
+.upload-btn:active { transform: scale(.97); }
+
+@media (max-width: 768px) {
+  .bt-cta-btn,
+  .start-selling-btn,
+  .upload-btn {
+    padding: 4px 9px;
+    font-size: 12.5px;
+  }
+}
+
+/* -------------------- Search -------------------- */
+.bt-header-search {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.bt-header-search input[type="search"] {
+  height: var(--bt-head-h);
+  padding: 0 .75rem;
+  border: 1px solid var(--bt-b);
+  border-radius: var(--bt-r);
+  flex: 1;
+}
+.bt-search-submit {
+  width: var(--bt-head-h);
+  height: var(--bt-head-h);
+  border-radius: var(--bt-r);
+  display: grid;
+  place-items: center;
+  background: var(--bt-accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.bt-search-submit:hover { background: var(--bt-accent-d); }
+
+/* -------------------- Mobile Layout -------------------- */
+.bt-menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.bt-menu-toggle:hover { background: var(--bt-soft); }
+
+@media (max-width: 768px) {
+  .bt-menu-toggle { display: flex; }
+  .bt-primary-menu { display: none !important; }
+  /* Keep desktop search hidden even when a cache serves desktop header markup. */
+  .bt-header .bt-header-search,
+  .bt-header .bt-header-search-inline,
+  .bt-header .codersly-search-form,
+  .bt-header-center .bt-header-search { display: none !important; }
+}
+
+/* -------------------- Drawer -------------------- */
+.bt-drawer {
+  display: none;
+  position: fixed;
+  inset: 0 auto 0 0;              /* base: left */
+  width: 82vw;
+  max-width: 320px;
+  background: var(--bt-bg);
+  box-shadow: 8px 0 24px rgba(0,0,0,.12);
+  transform: translateX(-100%);   /* base: slide from left */
+  transition: transform .25s ease;
+  z-index: 1000;
+}
+.bt-drawer.is-open { transform: translateX(0); }
+
+.bt-drawer-inner {
+  height: 100%;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+
+  /* Smooth scrolling properties */
+  overflow-y: auto;
+  max-height: calc(100vh - var(--drawer-offset));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+.bt-drawer-title { margin: .25rem 0 1rem; }
+.bt-drawer-menu { list-style: none; margin: 0; padding: 0; }
+.bt-drawer-menu li { position: relative; }
+.bt-drawer-menu a {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+  color: var(--bt-fg);
+}
+.bt-drawer-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--bt-b);
+}
+.bt-drawer-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--bt-fg);
+  border-radius: 8px;
+  transition: background .2s ease, transform .15s ease;
+}
+.bt-drawer-close:hover { background: var(--bt-soft); transform: rotate(90deg); }
+@media (max-width: 768px) { .bt-drawer { display: block; } }
+@media (min-width: 769px) { .bt-drawer { display: none !important; } }
+
+/* Drawer accordion (multi-level) */
+.bt-drawer .sub-menu,
+.bt-drawer ul.children{
+  display: none;
+  margin: 6px 0 0;
+  padding-left: 14px;
+  border-left: 1px solid #e5e7eb;
+}
+.bt-drawer .menu-item.is-open > .sub-menu,
+.bt-drawer .menu-item.is-open > ul.children{
+  display: block;
+}
+
+/* Deeper levels */
+.bt-drawer .sub-menu .sub-menu,
+.bt-drawer ul.children .children{
+  margin-left: 10px;
+  border-left: 1px solid #eef2f7;
+}
+
+/* Caret for parents (drawer) */
+.bt-drawer .menu-item-has-children > a{
+  position: relative;
+  padding-right: 22px;
+}
+.bt-drawer .menu-item-has-children > a::after{
+  content: "▸";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .85;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.bt-drawer .menu-item.is-open > a::after{
+  transform: translateY(-50%) rotate(90deg);
+  opacity: 1;
+}
+
+/* Scrollbars (optional, webkit) */
+.bt-drawer-inner::-webkit-scrollbar { width: 8px }
+.bt-drawer-inner::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); border-radius: 8px }
+
+/* -------------------- Mobile Search (below header) -------------------- */
+.bt-header-search--mobile {
+  display: none;
+  padding: .6rem 1rem;
+  border-top: 1px solid var(--bt-b);
+  background: var(--bt-bg);
+}
+.bt-header-search--mobile .search-form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.bt-header-search--mobile .search-field {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--bt-b);
+  width: 90%;
+  max-width: 350px;
+  padding: 0 .75rem;
+}
+.bt-header-search--mobile .search-submit {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--bt-accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.bt-header-search--mobile .search-submit:hover { background: var(--bt-accent-d); }
+@media (max-width: 768px) { .bt-header-search--mobile { display: block; } }
+@media (min-width: 769px) { .bt-header-search--mobile { display: none !important; } }
+
+/* -------------------- Misc Adjustments -------------------- */
+.bt-header-right {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: auto;
+  flex-wrap: nowrap;
+}
+
+/* Hide desktop-only items on mobile */
+@media (max-width: 768px) {
+  .bt-desktop-only,
+  .bt-header .bt-desktop-only {
+    display: none !important;
+  }
+}
+
+/* Hide Account Icon on Mobile (for all headers) */
+@media (max-width: 768px) {
+  .bt-header .bt-header-right .bt-account-link,
+  .bt-header .bt-header-account,
+  .bt-header .bt-account-icon,
+  .bt-header [class*="account"] {
+    display: none !important;
+  }
+}
+
+/* Force show Account item inside mobile drawer for all headers */
+.bt-drawer .account-mobile-only {
+  display: block;
+  padding: 10px 0;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 10px;
+}
+.bt-drawer .account-mobile-only a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--bt-accent, #2563eb);
+  transition: color .2s ease, transform .2s ease;
+}
+.bt-drawer .account-mobile-only a:hover {
+  color: var(--bt-accent-d, #1d4ed8);
+  transform: translateX(3px);
+}
+.bt-drawer .account-mobile-only .dashicons {
+  font-size: 18px;
+  color: var(--bt-accent, #2563eb);
+}
+
+/* --- Branding grid fine-tune --- */
+.site-branding.bt-brand-grid {
+  display: grid;
+  column-gap: .5rem;
+  row-gap: .2rem;
+  align-items: center;
+}
+.site-branding.bt-brand-grid.has-logo {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: minmax(var(--bt-logo-h, 40px), auto) auto;
+}
+.bt-brand-grid.has-logo .bt-brand-logo {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.bt-brand-grid.has-logo .bt-brand-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  align-items: center;
+}
+.bt-brand-grid.has-logo .bt-brand-tagline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: .1rem;
+}
+.site-branding.bt-brand-grid.no-logo {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+}
+@media (max-width: 768px) {
+  .site-branding.bt-brand-grid.has-logo {
+    grid-template-columns: auto 1fr;
+    column-gap: .45rem;
+  }
+}
+
+/* Ensure dropdown caret is visible on parent menu items */
+.bt-primary-menu { overflow: visible; }
+
+
+/* =========================================================
+   MOBILE FINAL OVERRIDES (NO DUPLICATES)
+   - Slim header
+   - Logo + Site Title on the left
+   - Cart immediately before the right-side Hamburger
+   - Account/extra desktop actions stay out of the mobile header
+   - Drawer opens from RIGHT
+========================================================= */
+@media (max-width: 768px){
+
+  /* Reserve the right side for Cart + Hamburger. */
+  .bt-header-inner{
+    padding: .35rem 8px .35rem 18px !important;
+    gap: 8px;
+    position: relative;
+    justify-content: flex-start !important;
+    min-height: 52px;
+  }
+
+  /* Branding begins at the left and may use the remaining width. */
+  .bt-header-left{
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    min-width: 0;
+    padding-right: 94px;
+  }
+  .bt-header-left .site-branding{
+    justify-content: flex-start !important;
+    min-width: 0;
+  }
+
+  /* Smaller logo on mobile */
+  .bt-header .custom-logo-link img,
+  .bt-header .bt-logo__img,
+  .bt-header .site-logo {
+    max-height: var(--bt-logo-h-mobile, 30px) !important;
+    width: auto;
+  }
+
+  .bt-brand-title,
+  .site-title{
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  /* Mobile actions: Cart is the only header-right component kept visible. */
+  .bt-header .bt-header-right{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    right: 58px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    gap: 0 !important;
+    z-index: 4;
+  }
+  .bt-header .bt-header-right .bt-header-cart{
+    display: inline-flex !important;
+    margin: 0 !important;
+  }
+  .bt-header .bt-header-right .bt-header-account,
+  .bt-header .bt-header-right .bt-account-link,
+  .bt-header .bt-header-right .bt-header-upload,
+  .bt-header .bt-header-right .bt-upload,
+  .bt-header .bt-header-right .bt-cta-btn,
+  .bt-header .bt-header-right .bt-header-cta{
+    display: none !important;
+  }
+
+  /* Hamburger stays at the far right. */
+  .bt-menu-toggle{
+    display: flex;
+    position: absolute;
+    right: 8px;
+    left: auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    z-index: 5;
+  }
+
+  /* Works for dashicons OR svg OR span-based hamburger */
+  .bt-menu-toggle .dashicons,
+  .bt-menu-toggle svg,
+  .bt-menu-toggle span{
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+    line-height: 28px;
+  }
+  .bt-menu-toggle svg{ display: block; }
+
+  /* Drawer opens from RIGHT on mobile */
+  .bt-drawer{
+    inset: 0 0 0 auto;
+    transform: translateX(100%);
+    box-shadow: -8px 0 24px rgba(0,0,0,.12);
+  }
+  .bt-drawer.is-open{
+    transform: translateX(0);
+  }
+}
+
+/* Drawer content should not go under the mobile bottom nav */
+:root{
+  --bt-bottom-nav-h: 72px; /* আপনার bottom bar height (প্রয়োজনে 64/70/80 করে টিউন করবেন) */
+}
+
+@media (max-width: 768px){
+
+  /* Drawer scroll area */
+  .bt-drawer-inner{
+    padding-bottom: calc(var(--bt-bottom-nav-h) + env(safe-area-inset-bottom)) !important;
+    max-height: calc(100vh - var(--drawer-offset) - var(--bt-bottom-nav-h));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* (optional) drawer footer যদি থাকে, সেটাও যেন নিচে আটকে না যায় */
+  .bt-drawer-footer{
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+
+/* Moved from template-parts/headers/header-2.php for WordPress.org review compliance. */
+/* Sticky only on desktop */
+.bt-header--v2.bt-header--sticky {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+	box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+@media (max-width: 768px) {
+	.bt-header--v2.bt-header--sticky {
+		position: relative !important;
+		box-shadow: none !important;
+	}
+}
+
+
+/* Moved from template-parts/headers/header-4.php for WordPress.org review compliance. */
+/* Sticky (desktop-only) + base */
+.bt-header--sticky {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+	box-shadow: 0 2px 4px rgba(0,0,0,.05);
+}
+
+@media (max-width: 768px) {
+	.bt-header--sticky {
+		position: relative !important;
+		box-shadow: none !important;
+	}
+}
+
+/* Search & header styling */
+.codersly-search-form {
+	display: flex;
+	align-items: center;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: #fff;
+	height: 34px;
+	max-width: 460px;
+	width: 100%;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.codersly-search-input {
+	flex: 1;
+	border: none;
+	outline: none;
+	padding: 0 12px;
+	font-size: 14px;
+	color: #111827;
+	height: 100%;
+}
+
+.codersly-search-input::placeholder {
+	color: #9ca3af;
+}
+
+.codersly-search-btn {
+	background: #2563eb;
+	border: none;
+	color: #fff;
+	width: 38px;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-left: 1px solid #1e40af;
+	cursor: pointer;
+	transition: background .2s ease;
+}
+
+.codersly-search-btn:hover {
+	background: #1e40af;
+}
+
+.codersly-search-btn .dashicons {
+	font-size: 16px;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+	.bt-header-center { justify-content: center !important; }
+	.bt-header-search--mobile { display: none; }
+}
+
+@media (max-width: 767px) {
+	.bt-header-center { display: none !important; }
+	.bt-header-right,
+	.bt-header-left {
+		display: flex !important;
+		align-items: center;
+	}
+	.codersly-search-form {
+		height: 32px;
+		max-width: 100%;
+	}
+}
+
+/* ==========================
+   NEW: Desktop menu
+========================== */
+@media (min-width: 769px) {
+	.bt-header--v4 .bt-primary-menu .bt-menu-list {
+		margin-left: 60px;
+	}
+}
+
+
+/* Moved from template-parts/headers/header-5.php for WordPress.org review compliance. */
+/* ✅ Base: always normal (non-sticky) */
+.bt-header--v5{
+	position: relative;
+	top: auto;
+	z-index: 999;
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+	box-shadow: 0 2px 6px rgba(0,0,0,.04);
+	transition: all .3s ease;
+}
+
+/* ✅ Sticky only when Customizer sticky is ON */
+.bt-header--v5.bt-header--sticky{
+	position: sticky;
+	top: 0;
+}
+
+/* ✅ Mobile always normal */
+@media (max-width: 768px) {
+	.bt-header--v5,
+	.bt-header--v5.bt-header--sticky{
+		position: relative !important;
+		top: auto !important;
+		box-shadow: none !important;
+	}
+}
+
+
+/* =========================================================
+   MOBILE DRAWER LAYOUT — 1.2.1 maintenance update
+   - Right-side drawer uses half of the viewport width
+   - Left half remains tappable to close the drawer
+   - Drawer appears above the fixed mobile bottom navigation
+   - Menu + Site Info scroll together as one natural document flow
+========================================================= */
+@media (max-width: 768px) {
+  .bt-drawer {
+    width: 50vw;
+    max-width: 50vw;
+    min-width: 0;
+    top: var(--drawer-offset);
+    bottom: 0;
+    height: auto;
+    z-index: 100000;
+  }
+
+  .bt-drawer-inner {
+    height: 100%;
+    max-height: none !important;
+    min-height: 0;
+    padding: 12px 14px !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Menu and Site Info share the same scroll container. */
+  .bt-drawer-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    padding-right: 2px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .bt-drawer-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .bt-drawer-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,.2);
+    border-radius: 8px;
+  }
+
+  /* Site Info is not fixed/sticky; it follows the menu naturally. */
+  .bt-drawer-footer {
+    margin-top: 12px;
+    padding: 10px 0 8px;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border-top: 1px solid var(--bt-b);
+  }
+}
+
+
+/* =========================================================
+   v1.2.8 mobile refinement — centered branding, wider drawer,
+   accessible nested navigation. Desktop layout is unchanged.
+========================================================= */
+@media (max-width: 768px) {
+  /* Reserve the right-hand controls' existing positions: cart at 58px,
+     hamburger at 8px. Center only within the space to their left. */
+  .bt-header .bt-header-inner {
+    padding: .35rem 114px .35rem 16px !important;
+    justify-content: flex-start !important;
+  }
+  /* Treat the logo and site title as ONE tightly spaced branding group.
+     Previously auto margins on .site-branding separated them widely. */
+  .bt-header .bt-header-left {
+    flex: 1 1 100% !important;
+    min-width: 0;
+    gap: 8px !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
+  }
+  .bt-header .bt-header-left .site-branding {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    justify-content: center !important;
+  }
+  .bt-header .bt-header-left .bt-site-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .bt-header .bt-header-left .bt-brand-title,
+  .bt-header .bt-header-left .site-title {
+    min-width: 0;
+  }
+
+  /* 50vw clipped email/contact text; 68vw makes the drawer more usable. */
+  .bt-drawer {
+    width: 68vw;
+    max-width: 380px;
+    box-sizing: border-box;
+  }
+  .bt-drawer-inner,
+  .bt-drawer-scroll,
+  .bt-drawer-footer {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .bt-drawer-footer,
+  .bt-drawer-footer * {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .bt-drawer .bt-drawer-menu a {
+    overflow-wrap: anywhere;
+  }
+
+  /* Separate arrow button: tapping it expands the submenu without
+     preventing navigation when the parent label has a real URL. */
+  .bt-drawer .bt-drawer-menu li.menu-item-has-children > a {
+    padding-right: 44px;
+  }
+  .bt-drawer .bt-drawer-menu li.menu-item-has-children > a::after {
+    content: none;
+  }
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bt-fg);
+    cursor: pointer;
+  }
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .15s ease;
+  }
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle[aria-expanded='true']::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle:hover,
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle:focus-visible {
+    background: var(--bt-soft);
+  }
+  .bt-drawer .bt-drawer-menu .bt-submenu-toggle:focus-visible {
+    outline: 2px solid var(--bt-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .bt-header .bt-header-left .site-title {
+    font-size: 16px !important;
+  }
+}
+
+/* =========================================================
+   v1.2.8 — independently controlled MOBILE sticky header.
+   The existing .bt-header--sticky setting remains desktop-only;
+   mobile uses .bt-header--sticky-mobile, including header variants 2–5.
+   Keep the separate search row in normal document flow and leave the
+   fixed drawer/Cart/Hamburger positioning unchanged.
+========================================================= */
+@media (max-width: 768px) {
+  .bt-header.bt-header--sticky-mobile {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1001;
+    background: var(--bt-bg, #fff);
+    border-bottom: 1px solid var(--bt-b, #e5e7eb);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .06) !important;
+  }
+  .bt-header.bt-header--sticky-mobile.bt-header-scrolled {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .10) !important;
+  }
+}
+
+/* =========================================================
+   Menu alignment (Customizer: General > Headers > Menu Alignment)
+   Body class: bt-menu-align-left | -center | -right (none = layout default)
+========================================================= */
+@media (min-width: 769px) {
+  .bt-menu-align-left .bt-primary-menu,
+  .bt-menu-align-center .bt-primary-menu,
+  .bt-menu-align-right .bt-primary-menu {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+  }
+  .bt-menu-align-left .bt-primary-menu,
+  .bt-menu-align-left .bt-primary-menu .bt-menu-list { justify-content: flex-start !important; }
+  .bt-menu-align-center .bt-primary-menu,
+  .bt-menu-align-center .bt-primary-menu .bt-menu-list { justify-content: center !important; }
+  .bt-menu-align-right .bt-primary-menu,
+  .bt-menu-align-right .bt-primary-menu .bt-menu-list { justify-content: flex-end !important; }
+  /* Header 4 keeps its menu in a second row: drop the fixed indent so alignment is exact. */
+  .bt-menu-align-left .bt-header--v4 .bt-primary-menu .bt-menu-list,
+  .bt-menu-align-center .bt-header--v4 .bt-primary-menu .bt-menu-list,
+  .bt-menu-align-right .bt-header--v4 .bt-primary-menu .bt-menu-list { margin-left: 0; }
+  .bt-menu-align-left .bt-header--v4 .bt-primary-menu > .container,
+  .bt-menu-align-center .bt-header--v4 .bt-primary-menu > .container,
+  .bt-menu-align-right .bt-header--v4 .bt-primary-menu > .container { flex: 1 1 auto; }
+}
+
+/* ===== Hamburger (menu toggle): own color + all states =====
+   Global `button` rule sets color:#fff and :hover/:focus stays "stuck" on touch screens,
+   so the icon looked white after tapping. Color is now controlled via
+   --codersly-mobile-menu-icon (set from Customizer / color preset). */
+.bt-menu-toggle,
+.bt-menu-toggle:hover,
+.bt-menu-toggle:focus,
+.bt-menu-toggle:focus-visible,
+.bt-menu-toggle:active,
+.bt-menu-toggle[aria-expanded="true"] {
+  background: transparent;
+  color: var(--codersly-mobile-menu-icon, #111111);
+  filter: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bt-menu-toggle .dashicons,
+.bt-menu-toggle span,
+.bt-menu-toggle svg {
+  color: inherit;
+}
+.bt-menu-toggle svg,
+.bt-menu-toggle svg * {
+  fill: currentColor;
+}
+@media (hover: hover) {
+  .bt-menu-toggle:hover { background: var(--bt-soft); }
+}
+
+
+.bt-drawer .account-mobile-only.bt-hidden { display: none !important; }
